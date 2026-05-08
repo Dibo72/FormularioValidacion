@@ -1,17 +1,42 @@
 package org.example;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
+public class FormularioValidacion extends Application{
+    @Override
+    public void start(Stage stage){
+        TextField nombre = new TextField();
+        nombre.setPromptText("Nombre");
+
+        TextField correo = new TextField();
+        correo.setPromptText("Correo");
+
+        PasswordField password = new PasswordField();
+        password.setPromptText("Password");
+
+        Label etiqueta = new Label();
+
+        Button boton = new Button("Validar");
+        boton.setOnAction(e -> {
+            if(nombre.getText().trim().equals("") || correo.getText().trim().equals("") || password.getText().trim().equals("")){
+                etiqueta.setText("Campos vacios");
+            }else{
+                etiqueta.setText("Formulario valido");
+            }
+        });
+
+        VBox root = new VBox(10, nombre, correo, password, boton, etiqueta);
+
+        Scene scene = new Scene(root, 350, 250);
+
+        stage.setScene(scene);
+        stage.setTitle("Ejercicio 11");
+        stage.show();
+    }
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
-
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        launch();
     }
 }
